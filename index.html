@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Polpochino - Lore Archive</title>
+
+  <link href="https://fonts.cdnfonts.com/css/peace-man" rel="stylesheet">
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap');
+
+    :root {
+      --bg: #8a8a8a;
+      --card: #ffffff;
+      --border: #000000;
+      --text: #1f1f1f;
+      --muted: #2d2d2d;
+
+      --turquoise: #0f5f5f;
+      --turquoiseHover: #148080;
+    }
+.npc-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 20px;
+  flex-wrap: nowrap;
+}
+.npc-img {
+  width: 400px;
+  height: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.deadman-img {
+  width: 450px;
+}
+
+.glitchman-img {
+  width: 450px;
+}
+.glitchman-card.card {
+  background: #7a5aa8 !important;
+  border: 2px solid #000;
+}
+
+.glitchman-card.card h3,
+.glitchman-card.card p {
+  color: #000;
+}
+.world-wrap .card {
+  background: #78b86f; /* vert feuille */
+  border: 2px solid #000;
+}
+
+.world-wrap p {
+  color: #5a3a1e; /* marron */
+}
+
+/* le titre reste propre et séparé */
+#world h1 {
+  color: #000;
+}
+    body {
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 25px 40px;
+      background: #b9a7d6;
+      border-bottom: 2px solid var(--border);
+    }
+header {
+  height: 90px;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: visible;
+}
+#polpochino .card {
+  background: var(--turquoise);
+}
+
+/* force tout le texte en noir dans cette section */
+#polpochino .card p,
+#polpochino .card h3 {
+  color: #000;
+}
+.polpo-img {
+  width: 600px;
+}
+.header-message {
+  font-size: 14px;
+  color: #222;
+  opacity: 0.85;
+  font-style: italic;
+  text-align: center;
+  max-width: 500px;
+}
+#polpochino .card {
+  background: var(--turquoiseHover);
+}
+
+#polpochino .card p,
+#polpochino .card h3 {
+  color: #000;
+}
+    .logo {
+      font-family: 'Peace Man', sans-serif;
+      font-size: 34px;
+    }
+.logo img {
+  height: 150px;
+  width: auto;
+  display: block;
+}
+    .creator {
+      font-size: 22px;
+      color: #222;
+      opacity: 0.8;
+      font-style: italic;
+    }
+header {
+  height: 90px;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+}
+    .amectopus {
+      color: #7CFFB2;
+      font-weight: 500;
+    }
+.card.deadman-card {
+  background: #000000 !important;
+  border: 2px solid #7CFFB2 !important;
+}
+
+.card.deadman-card h3,
+.card.deadman-card p {
+  color: #7CFFB2 !important;
+}
+    .menu {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 30px;
+      flex-wrap: wrap;
+    }
+
+    .menu-card {
+      width: 260px;
+      height: 90px;
+      border-radius: 14px;
+      background: var(--turquoise);
+      border: 2px solid var(--border);
+      cursor: pointer;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+
+      transition: 0.2s;
+    }
+.other-npcs-card {
+  background-color: #8b1e1e !important;
+}
+
+.other-npcs-card h3,
+.other-npcs-card p {
+  color: white !important;
+}
+    .menu-card:hover {
+      transform: translateY(-5px) scale(1.03);
+      background: var(--turquoiseHover);
+      box-shadow: 0 0 12px rgba(0,0,0,0.35);
+    }
+
+    .menu-card.active-menu {
+      background: var(--turquoiseHover);
+      box-shadow: 0 0 12px rgba(0,0,0,0.35);
+      transform: translateY(-2px);
+    }
+
+    .menu-card h2 {
+      font-family: 'Peace Man', sans-serif;
+      color: #000;
+      margin: 0;
+      font-size: 24px;
+    }
+.menu-card.active-menu h2 {
+  color: #ff8a3d;
+}
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      padding: 40px 20px;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .active {
+      display: block;
+    }
+
+    h1 {
+      font-family: 'Peace Man', sans-serif;
+      font-size: 34px;
+      margin-bottom: 20px;
+      border-left: 4px solid var(--border);
+      padding-left: 10px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      padding: 20px;
+      border-radius: 14px;
+      margin-top: 20px;
+      transition: none;
+    }
+.npc-row .card {
+  width: 650px;
+  flex: 0 0 650px;
+}
+    .card:hover {
+      transform: none;
+      box-shadow: none;
+    }
+
+    p {
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #333;
+      font-size: 12px;
+      border-top: 1px solid #666;
+      margin-top: 40px;
+    }
+.npc-artwork img {
+  width: 120px;
+  height: auto;
+  object-fit: contain;
+}
+.world-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.tree {
+  width: 400px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.world-card-content {
+  background: #78b86f;
+  border: 2px solid #000;
+}
+
+.world-card-content p {
+  color: #5a3a1e;
+}
+.world-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+}
+
+.world-card-content {
+  width: 700px;
+  min-width: 700px;
+}
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <img src="polpologo.png" alt="Polpochino Logo">
+  </div>
+
+<div class="header-message">
+  <u>I hope you still tried to understand the lore through the NPCs ;)</u>
+</div>
+
+  <div class="creator">
+    Created by <span class="amectopus">Amectopus</span>
+  </div>
+</header>
+
+  <div class="menu">
+
+    <div class="menu-card active-menu" onclick="showSection('world', this)">
+      <h2>World History</h2>
+    </div>
+
+    <div class="menu-card" onclick="showSection('polpochino', this)">
+      <h2>Polpochino's Story</h2>
+    </div>
+
+    <div class="menu-card" onclick="showSection('npcs', this)">
+      <h2>NPC Stories</h2>
+    </div>
+
+  </div>
+
+  <div class="container">
+
+<div id="world" class="section active world-wrap">
+
+  <div class="world-title">
+    <h1>History of the imaginary world</h1>
+  </div>
+
+  <div class="world-frame">
+
+    <img class="tree left" src="arbre.png" alt="tree">
+
+    <div class="card world-card-content">
+
+      <p>
+        The imaginary world is a strange place where the minds of people who fall into a coma while being kept alive by hospital machines are transferred.
+      </p>
+
+      <p>
+        It is inhabited by creatures that seem unaware of their own identity, yet they possess an unusual knowledge : they appear to understand the full story of every human who arrives here through a coma.
+      </p>
+
+      <p>
+        This world is divided into six distinct biomes: a vast plain, a desert, a volcanic zone, snowy mountains, a deep ocean, and the most mysterious of all... A massive crystal structure that dominates the unknown.
+      </p>
+
+      <p>
+        The only known way to escape this coma world is to recover all the hidden collectables scattered across its regions.
+      </p>
+
+      <p>
+        If someone arrives here without knowing this truth, they may never wake up again... Eventually fading away both in the real world and within the imaginary one.
+      </p>
+
+      <p>
+        Everything in this place appears harmless at first glance, including the strange creatures that inhabit it. However, this perception is misleading.
+      </p>
+
+      <p>
+        Even today, no one can explain why the minds of comatose patients end up here, or what force is responsible for shaping this world.
+      </p>
+
+    </div> <!-- fin card -->
+
+    <img class="tree right" src="arbre.png" alt="tree">
+
+  </div> <!-- fin world-frame -->
+
+</div> <!-- fin world -->
+
+    <div id="polpochino" class="section">
+ <h1>Polpochino's Story</h1>
+<div class="npc-row">
+
+<img class="npc-img polpo-img" src="polpochino.png" alt="Polpochino">
+  <div class="card">
+<p>
+Polpochino is the name given to him by the inhabitants of the imaginary world. His real name is Paolo Pochini.
+</p>
+
+<p>
+Paolo was born with a severe form of phocomelia, a condition that affects the development of the limbs. In his case, only his legs were heavily underdeveloped, making movement extremely difficult from the very beginning of his life. This is why, in the imaginary world, Polpochino is often seen moving with large white stilts to compensate for his inability to walk normally.
+</p>
+
+<p>
+At birth, he was abandoned by his parents. They did not feel capable of raising a child with a disability, and left him alone shortly after he was born. He was then placed in an orphanage, where he grew up in silence, surrounded by distance rather than affection.
+</p>
+
+<p>
+Throughout his childhood, nothing truly changed. His life remained stable, but empty. The world around him felt detached, as if he was never fully part of it. In that environment, he managed to form only one real connection : a single friend, the only person who ever stayed close to him.
+</p>
+
+<p>
+During his adolescence, a defective heating system in his room caused a carbon monoxide leak. Paolo suffered severe intoxication during the night. He never woke up again and fell into a deep coma shortly after.
+</p>
+
+<p>
+While he remained unconscious, his only friend continued to visit him almost every day, staying beside him even when there was no response, refusing to accept his absence.
+</p>
+
+</div>
+    </div>
+  </div>
+
+    <div id="npcs" class="section">
+      <h1>NPC Stories</h1>
+
+<div class="card other-npcs-card">
+  <h3>Other NPCs</h3>
+  <p>
+    Outside of these four known characters, every other being in this world is a simple NPC without consciousness.
+    They follow fixed patterns, routines, and scripted behaviors with no real awareness of their existence.
+  </p>
+</div>
+
+      <!-- GROKTOR & SYRELL FIXED -->
+<div class="npc-row">
+
+  <img class="npc-img" src="groktor.png" alt="Groktor">
+
+  <div class="card">
+    <h3>Groktor and Syrell</h3>
+
+    <p>
+      Groktor and Syrell are the first two creatures that ever appeared in the imaginary world.
+      They came into existence inside the mind of the very first human to fall into a coma while connected to hospital machines.
+    </p>
+
+    <p>
+      From that moment on, every other person who fell into a coma was sent into the same world.
+      Over time, new creatures and NPCs began to appear as if they were being created out of nowhere.
+    </p>
+
+    <p>
+      At first, Groktor and Syrell simply existed like everything else in this world.
+      But as more beings appeared, they slowly became aware that something was different.
+      Eventually, they realized they were not like the others... They were conscious.
+    </p>
+
+    <p>
+      In a world filled only with NPCs, they are the only two beings capable of true intelligence.
+    </p>
+
+    <p>
+      They remain extremely close and consider each other as siblings.
+      It is the only bond that keeps them stable in this isolated world.
+    </p>
+
+    <p>
+      Syrell is bound to the deep ocean, while Groktor is tied to the heart of a burning volcano.
+      They communicate through an ancient pipe system connecting ocean depths to volcanic chambers.
+    </p>
+
+    <p>
+      They know they cannot escape.
+      Neither of them was ever human, and that truth seems to trap them here forever.
+    </p>
+
+    <p>
+      The only thing they can do is wait, survive, and sometimes speak to the rare comatose minds that pass through their world.
+    </p>
+  </div>
+
+  <img class="npc-img" src="syrell.png" alt="Syrell">
+
+</div>
+
+<div class="npc-row">
+
+  <div class="card deadman-card">
+    <h3>Deadman</h3>
+
+    <p>
+      Very little is known about him.
+      His real identity, his life, and even his true name have been lost.
+    </p>
+
+    <p>
+      He is believed to have been the first human ever to fall into a coma while connected to hospital life-support machines.
+      From that moment, his consciousness became the origin point of this entire imaginary world.
+    </p>
+
+    <p>
+      In the real world, he eventually died.
+      But in this place, death does not mean disappearance.
+    </p>
+
+    <p>
+      All humans who die while in a coma end up in the same condition as him within this world.
+      A fixed, motionless existence, detached from the world of the living, unable to act or communicate.
+    </p>
+
+    <p>
+      Deadman is simply the first known example of this state.
+    </p>
+
+    <p>
+      Like all others who follow this path, he is completely frozen in a permanent T-pose at the bottom of the ocean.
+    </p>
+
+    <p>
+      He cannot move, speak, or interact with anything around him.
+      He is only presence... Nothing more, nothing less.
+    </p>
+
+    <p>
+      And he will remain like this for eternity.
+    </p>
+  </div>
+
+<img class="npc-img deadman-img" src="deadman.png" alt="Deadman">
+</div>
+<div class="npc-row">
+
+  <img class="npc-img glitchman-img" src="glitchman.png" alt="Glitchman">
+
+  <div class="card glitchman-card">
+    <h3>Glitchman</h3>
+
+    <p>
+      Glitchman is also trapped in a coma, but he has been there far longer than Polpochino. Over time, his presence in the imaginary world is slowly fading, and he is already barely able to move.
+    </p>
+
+    <p>
+      In his current state, his only remaining purpose is to warn any human mind that might arrive here about what is happening within this world.
+    </p>
+
+    <p>
+      However, Glitchman himself is not aware of the truth behind his existence. Neither is Polpochino.
+    </p>
+
+    <p>
+      In reality, Glitchman is the father who abandoned Paolo Pochini at birth. He will never know that his son also fell into a coma, and Polpochino will never discover that Glitchman is his father.
+    </p>
+
+    <p>
+      In the real world, his body is also beginning to fail. He is slowly dying, and he will not survive for much longer outside of the coma.
+    </p>
+
+    <p>
+      For Glitchman, time is running out. He is gradually collapsing into the same frozen state as Deadman, and he may not have much time left before he disappears completely.
+    </p>
+  </div>
+
+</div>
+
+  </div>
+
+  <script>
+    function showSection(id, element) {
+      document.querySelectorAll('.section').forEach(sec => {
+        sec.classList.remove('active');
+      });
+      document.getElementById(id).classList.add('active');
+
+      document.querySelectorAll('.menu-card').forEach(card => {
+        card.classList.remove('active-menu');
+      });
+
+      element.classList.add('active-menu');
+    }
+  </script>
+
+  <footer>
+    Polpochino Lore Archive © 2026
+  </footer>
+
+</body>
+</html>
